@@ -23,3 +23,6 @@ Thumbs.db
 tmp/
 dist/
 node_modules/
+
+# Vercel local project configuration
+.vercel/

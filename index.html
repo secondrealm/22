@@ -6,12 +6,34 @@
   <meta name="theme-color" content="#191b1b">
   <title>22 Signals — A manifesto (sorta) by Second Realm</title>
   <meta name="author" content="Second Realm">
-  <meta name="description" content="An artist's manifesto and interactive digital publication by Second Realm. First Edition, 2026.">
+  <meta name="description" content="22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="22 Signals: A manifesto (sorta)">
+  <meta property="og:description" content="22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="22 Signals: A manifesto (sorta)">
+  <meta name="twitter:description" content="22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.">
+  <!-- Deployment metadata -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="publication/media/favicon.png">
+  <link rel="apple-touch-icon" href="publication/media/apple-touch-icon.png">
   <link rel="stylesheet" href="reader/book.css">
   <link rel="stylesheet" href="publication/book.css">
   <script src="reader/book.js" defer></script>
+  <script src="reader/menu.js" defer></script>
+  <script src="reader/install.js" defer></script>
 </head>
 <body>
+  <!-- Reader header and menu · MIT (see LICENSE.md) -->
+  <header class="reader-header" hidden>
+    <div class="reader-header-inner">
+      <span>22 Signals</span>
+      <button type="button" id="open-menu" aria-label="Open publication menu" aria-haspopup="dialog" aria-controls="publication-menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
   <main aria-label="22 Signals by Second Realm">
     <div class="book" id="book">
       <section class="leaf leaf--cover" style="--page:#2F4F4F;--ink:#FFFFFF;--rule:#8A8D8F;--accent:#00CED1;--composition:1026">
@@ -584,5 +606,50 @@
     </div>
   </nav>
   <p class="sr-only" id="reading-status" aria-live="polite" aria-atomic="true"></p>
+  <dialog id="publication-menu" aria-labelledby="menu-title">
+    <div class="menu-shell">
+      <header class="menu-header">
+        <button type="button" id="menu-back" aria-label="Back to menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H5m7-7-7 7 7 7"/></svg>
+        </button>
+        <h2 id="menu-title" tabindex="-1">22 Signals</h2>
+        <button type="button" id="close-menu" aria-label="Close publication menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <nav id="menu-home" class="menu-panel" aria-label="Publication">
+        <ul class="menu-items">
+          <li><button type="button" data-panel="contents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Contents</button></li>
+          <li><a id="download-edition" href="publication/22%20Signals.pdf" download="22 Signals - First Edition.pdf"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>Download PDF</a></li>
+          <li><button type="button" data-panel="install"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H4V5h16v7M8 22h7v-3m2-4 2 2 2-2m-2 2v-5"/></svg>Install on device</button></li>
+          <li><button type="button" id="share-publication"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9"/></svg>Share publication</button></li>
+          <li class="menu-divider"><button type="button" data-panel="about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v6m0-10v1"/></svg>About this edition</button></li>
+          <li><a href="https://github.com/secondrealm/signals"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19c-4 1-4-2-5-2m10 5v-3a2 2 0 0 0-.5-1.5c5-.5 7-2.5 7-6.5A5 5 0 0 0 18 8c.2-.8.2-1.7-.2-2.6-1.2 0-2.2.5-3.2 1.1a12 12 0 0 0-5.2 0C8.4 5.9 7.3 5.4 6.2 5.4 5.8 6.3 5.8 7.2 6 8a5 5 0 0 0-1.5 3.5c0 4 2 6 7 6.5a2 2 0 0 0-.5 1.5V22"/></svg>GitHub</a></li>
+        </ul>
+      </nav>
+      <section id="menu-contents" class="menu-panel" aria-label="Contents" hidden>
+        <ol id="contents-list"></ol>
+      </section>
+      <section id="menu-install" class="menu-panel menu-copy" aria-label="Install on device" hidden>
+        <p id="install-instructions"></p>
+        <button type="button" id="install-button" class="menu-action" hidden>Install 22 Signals</button>
+        <p id="offline-status" role="status"></p>
+        <button type="button" id="apply-update" class="menu-action" hidden>Reload for the update</button>
+      </section>
+      <section id="menu-share" class="menu-panel menu-copy" aria-label="Share publication" hidden>
+        <label for="share-url">Publication link</label>
+        <input id="share-url" type="url" readonly>
+        <button type="button" id="native-share" class="menu-action" hidden>Share…</button>
+        <button type="button" id="copy-link" class="menu-action">Copy link</button>
+      </section>
+      <section id="menu-about" class="menu-panel menu-copy" aria-label="About this edition" hidden>
+        <h3>22 Signals</h3>
+        <p><em>A manifesto (sorta)</em><br>Second Realm, 2026<br>First Edition</p>
+        <p>22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.</p>
+        <p>The HTML edition is a living publication. The downloadable PDF preserves the original first edition.</p>
+      </section>
+      <p id="menu-status" class="menu-status" role="status"></p>
+    </div>
+  </dialog>
 </body>
 </html>

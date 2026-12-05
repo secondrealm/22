@@ -1,36 +1,38 @@
 # 22 Signals
 
-*A manifesto (sorta)* by Second Realm. First Edition, 2026.
+*A manifesto (sorta)*
 
-A collection of principles, observations, and ideas presented as a 26-page digital artist’s book. The copyrighted publication is delivered through an open-source reading application. The [first-edition PDF](publication/22%20Signals.pdf) is included.
+Second Realm, 2026 · First Edition
 
-Planned production URL
+22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.
 
-[secondrealm.art/signals](https://secondrealm.art/signals)
+The HTML edition is maintained as a living digital publication. The [downloadable PDF](publication/22%20Signals.pdf) preserves the original first edition.
 
-## Read locally
+The planned canonical URL is [secondrealm.art/signals](https://secondrealm.art/signals). Stage 1 runs as a standalone Vercel deployment. The existing website page remains in service until the Stage 2 integration.
 
-Open `index.html` in a modern browser. The files work directly without a build or installation. To preview over HTTP, run this from the repository root and open [localhost:8000](http://127.0.0.1:8000).
+## Run locally
+
+Use Node.js 20+ and a static HTTP server. There are no packages to install.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+node scripts/build.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Swipe horizontally, use Previous and Next, or press the left and right arrow keys. Home and End jump to the covers. Longer pages scroll vertically.
+Open [the reader](http://127.0.0.1:8000/) or [the subpath preview](http://127.0.0.1:8000/signals/). Opening the source `index.html` directly is also supported for reading. Installation and service workers require the built version on HTTPS or localhost.
 
-## Repository layout
+## Read and install
 
-| Path | Contents |
-| --- | --- |
-| `index.html` | All 26 pages in reading order, with separately identified reader controls |
-| `reader/` | Navigation, scroll behavior, and functional styles |
-| `publication/` | Creative styles and the original first-edition PDF |
-| `assets/fonts/` | BlockText, AlphaRealm Handrawn, and their original OFL notice |
+Swipe horizontally, use Previous and Next, or press Left and Right. Home and End jump to the covers. The menu gives direct access to all 26 pages, the PDF, installation, sharing, and edition information. The reader stores the most recent page locally and gives explicit page links priority.
+
+Choose **Install on device** for your browser’s installation options. After the initial cache completes, the entire publication and PDF are available offline. The installation panel reports when offline reading is ready and when an updated edition is available.
+
+## Maintain and deploy
+
+Edit the publication’s semantic pages in `index.html`. Keep their IDs stable because they also serve as links and saved positions. Creative styling lives in `publication/book.css`. Preserve the original PDF as the fixed first edition.
+
+The Git-linked Vercel project uses the repository root with the Other framework preset. It builds with `node scripts/build.mjs` and serves `dist/`. The build supports root and `/signals/` paths from the same source. See [architecture and deployment](docs/architecture.md) for metadata, offline updates, and Stage 2 requirements.
 
 ## Licensing
 
-- Designated reader code uses the [MIT License](LICENSE-MIT.txt).
-- The publication is [© 2026 Second Realm. All rights reserved](COPYRIGHT.md), with personal, noncommercial use permitted under the stated terms.
-- The typefaces retain the [SIL Open Font License, Version 1.1](assets/fonts/OFL.txt). [Official font repository](https://github.com/secondrealm/fonts).
-
-[Licensing scope by file](LICENSE.md)
+The designated reader code uses the [MIT License](LICENSE-MIT.txt). The [publication and its artwork](COPYRIGHT.md) are © 2026 Second Realm, all rights reserved, with personal, noncommercial use permitted under the stated terms. BlockText and AlphaRealm Handrawn retain the original [SIL OFL 1.1](assets/fonts/OFL.txt). [Licensing scope by file](LICENSE.md)
