@@ -12,7 +12,7 @@ There are no runtime packages, API endpoints, accounts, or analytics. Entries ha
 
 ## Stage 1 — dedicated deployment
 
-The existing Git repository and its dedicated Vercel project are named `22`. They retain the original history and releases. Vercel runs `node scripts/build.mjs` and serves `dist`. Use `PUBLICATION_PREVIEW_URL` to override the standalone preview share URL. The reserved website output is excluded from crawling and its HTML has a noindex response header unless requested through the website's configured rewrite.
+The existing Git repository and its dedicated Vercel project are named `22`. They retain the original history and releases. Vercel runs `node scripts/build.mjs` and serves `dist`. Use `PUBLICATION_PREVIEW_URL` to override the standalone preview share URL. The public Vercel entry redirects to the canonical website. The existing `signals-eight-liart.vercel.app` hostname is retained as the website rewrite origin. The reserved website output is excluded from crawling and its HTML has a noindex response header unless requested through the website's configured rewrite.
 
 Each edition has a cache revision derived from its HTML and assets. The service worker uses the `secondrealm-22` namespace. It precaches the publication and archival PDF, and handles only the exact publication routes and assets. An incomplete cache prevents activation of an update. Readers may apply a waiting update from **Install on device**. iOS Safari installs via **Share → Add to Home Screen**.
 

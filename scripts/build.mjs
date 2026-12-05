@@ -94,10 +94,5 @@ copyAssets(join(output, mount.slice(1)));
 const canonicalOutput = join(output, "_canonical", mount.slice(1));
 console.log(`Built canonical ${mount} · ${writeWebsiteEdition(canonicalOutput, canonical, mount, true)}`);
 
-// Transitional output keeps the previous website rewrite working until cutover.
-copyAssets(join(output, "signals"));
-cpSync(join(root, "publication", "22.pdf"), join(output, "signals", "publication", "22 Signals.pdf"));
-writeWebsiteEdition(join(output, "_canonical"), "https://secondrealm.art/signals", "/signals", false);
-
 cpSync(join(root, "reader/retire-legacy-worker.js"), join(output, "_canonical", "retire-legacy-worker.js"));
 writeFileSync(join(output, "robots.txt"), "User-agent: *\nDisallow: /_canonical/\n");

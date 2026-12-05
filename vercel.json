@@ -5,6 +5,17 @@
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "https://secondrealm.art/22", "permanent": true },
+    { "source": "/index.html", "destination": "https://secondrealm.art/22", "permanent": true },
+    { "source": "/:legacy(22|signals)/", "destination": "https://secondrealm.art/22", "permanent": true },
+    { "source": "/:legacy(22|signals)/index.html", "destination": "https://secondrealm.art/22", "permanent": true },
+    { "source": "/signals/publication/:archive(.+\\.pdf)", "destination": "https://secondrealm.art/22/publication/22.pdf", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/sw.js", "destination": "/_canonical/retire-legacy-worker.js" },
+    { "source": "/signals/sw.js", "destination": "/_canonical/retire-legacy-worker.js" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
