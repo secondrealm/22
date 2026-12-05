@@ -94,5 +94,7 @@ copyAssets(join(output, mount.slice(1)));
 const canonicalOutput = join(output, "_canonical", mount.slice(1));
 console.log(`Built canonical ${mount} · ${writeWebsiteEdition(canonicalOutput, canonical, mount, true)}`);
 
-cpSync(join(root, "reader/retire-legacy-worker.js"), join(output, "_canonical", "retire-legacy-worker.js"));
+const retiredWorker = join(root, "reader/retire-legacy-worker.js");
+cpSync(retiredWorker, join(output, "_canonical", "retire-legacy-worker.js"));
+if (deploymentHost) cpSync(retiredWorker, join(output, "sw.js"));
 writeFileSync(join(output, "robots.txt"), "User-agent: *\nDisallow: /_canonical/\n");

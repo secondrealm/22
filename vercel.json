@@ -13,7 +13,6 @@
     { "source": "/signals/publication/:archive(.+\\.pdf)", "destination": "https://secondrealm.art/22/publication/22.pdf", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/sw.js", "destination": "/_canonical/retire-legacy-worker.js" },
     { "source": "/signals/sw.js", "destination": "/_canonical/retire-legacy-worker.js" }
   ],
   "headers": [
