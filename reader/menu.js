@@ -36,6 +36,12 @@
     dialog.showModal();
     closer.focus();
   });
+  document.querySelector("#open-contents").addEventListener("click", () => {
+    returnTo = null;
+    showPanel("contents", { focus: false });
+    dialog.showModal();
+    showPanel("contents");
+  });
   closer.addEventListener("click", () => dialog.close());
   back.addEventListener("click", () => showPanel("home"));
   dialog.addEventListener("pointerdown", (event) => {
