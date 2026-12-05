@@ -6,7 +6,7 @@ Second Realm, 2026 · First Edition
 
 22: a manifesto (sorta). An interactive digital publication by Second Realm.
 
-The HTML edition is maintained as a living digital publication. The [archival first-edition PDF](publication/22%20Signals.pdf) preserves the original title and artwork.
+The HTML edition is maintained as a living digital publication. The [archival first-edition PDF](publication/22.pdf) preserves the original title and artwork.
 
 Read the publication at [secondrealm.art/22](https://secondrealm.art/22). The dedicated [22 Vercel project](https://vercel.com/secondrealms-projects/22) deploys from this repository.
 

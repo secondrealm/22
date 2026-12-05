@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url));
 const text = (file) => read(file).toString();
 const site = "https://secondrealm.art";
-const archive = "publication/22 Signals.pdf";
+const archive = "publication/22.pdf";
 
 test("standalone and canonical builds preserve the publication and use distinct metadata", () => {
   const workingBook = text("index.html").match(/<main aria-label=.*?<\/main>/s)[0];
@@ -76,7 +76,7 @@ test("the worker prepares offline reading and excludes unrelated URLs", async ()
   const { dispatch, state } = mountWorker();
   await dispatch("install");
   assert.ok(state.cached.includes(site + "/22"));
-  assert.ok(state.cached.includes(site + "/22/publication/22%20Signals.pdf"));
+  assert.ok(state.cached.includes(site + "/22/publication/22.pdf"));
   assert.ok(state.cached.every((url) => url === site + "/22" || url.startsWith(site + "/22/")));
 
   const navigate = (url) => dispatch("fetch", { request: { method: "GET", mode: "navigate", url: new URL(url, site).href } });

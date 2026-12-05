@@ -12,7 +12,7 @@ const canonical = "https://secondrealm.art/22";
 const mount = new URL(canonical).pathname;
 const assets = [
   "reader/book.js", "reader/menu.js", "reader/install.js", "reader/book.css",
-  "publication/book.css", "publication/22 Signals.pdf", "manifest.webmanifest",
+  "publication/book.css", "publication/22.pdf", "manifest.webmanifest",
   ...readdirSync(join(root, "publication/media")).filter((name) => /\.(png|jpg)$/.test(name)).sort().map((name) => `publication/media/${name}`),
   ...readdirSync(join(root, "assets/fonts")).filter((name) => name === "OFL.txt" || name.endsWith(".woff2")).sort().map((name) => `assets/fonts/${name}`),
 ];
@@ -96,6 +96,7 @@ console.log(`Built canonical ${mount} · ${writeWebsiteEdition(canonicalOutput, 
 
 // Transitional output keeps the previous website rewrite working until cutover.
 copyAssets(join(output, "signals"));
+cpSync(join(root, "publication", "22.pdf"), join(output, "signals", "publication", "22 Signals.pdf"));
 writeWebsiteEdition(join(output, "_canonical"), "https://secondrealm.art/signals", "/signals", false);
 
 cpSync(join(root, "reader/retire-legacy-worker.js"), join(output, "_canonical", "retire-legacy-worker.js"));
