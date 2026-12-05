@@ -138,7 +138,7 @@ test("the retired worker moves old readers and deletes only publication caches",
 
 test("the current title and copyright page use the new identity", () => {
   const html = text("dist/_canonical/22/index.html");
-  assert.match(html, /<title>22 — A manifesto \(sorta\) by Second Realm<\/title>/);
+  assert.match(html, /<title>22 — a manifesto \(sorta\) by Second Realm<\/title>/);
   assert.match(html, /id="copyright".*?Copyright © 2026 Second Realm\. All rights reserved\./s);
   assert.match(html, /https:\/\/github\.com\/secondrealm\/22"/);
   assert.doesNotMatch(html, /1999\.37signals\.com|<span>SIGNALS<\/span>/);

@@ -1,10 +1,10 @@
 # 22
 
-*A manifesto (sorta)*
+*a manifesto (sorta)*
 
 Second Realm, 2026 · First Edition
 
-22: A manifesto (sorta). An interactive digital publication by Second Realm.
+22: a manifesto (sorta). An interactive digital publication by Second Realm.
 
 The HTML edition is maintained as a living digital publication. The [archival first-edition PDF](publication/22%20Signals.pdf) preserves the original title and artwork.
 

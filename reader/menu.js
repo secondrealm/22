@@ -69,7 +69,7 @@
 
   nativeShare.addEventListener("click", async () => {
     try {
-      await navigator.share({ title: "22: A manifesto (sorta)", url: shareField.value });
+      await navigator.share({ title: "22: a manifesto (sorta)", url: shareField.value });
       dialog.close();
     } catch (error) {
       if (error.name !== "AbortError") status.textContent = "Choose Copy link to share this publication.";
