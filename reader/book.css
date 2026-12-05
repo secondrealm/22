@@ -230,6 +230,7 @@ body { margin: 0; }
 }
 
 .menu-copy { padding: 1rem; }
+.menu-copy a { color: inherit; }
 .menu-copy h3 { margin: 0; }
 .menu-copy p { margin: .75em 0 0; }
 .menu-copy p:first-child { margin-top: 0; }
