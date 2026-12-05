@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url));
 const text = (file) => read(file).toString();
 const site = "https://secondrealm.art";
-const archive = "publication/22.pdf";
+const pdf = "publication/22.pdf";
 
 test("standalone and canonical builds preserve the publication and use distinct metadata", () => {
   const workingBook = text("index.html").match(/<main aria-label=.*?<\/main>/s)[0];
@@ -21,8 +21,10 @@ test("standalone and canonical builds preserve the publication and use distinct 
   assert.match(canonical, /rel="canonical" href="https:\/\/secondrealm\.art\/22"/);
   assert.match(canonical, /src="\/22\/reader\/book.js"/);
   assert.equal((canonical.match(/<article class="page"/g) ?? []).length, 26);
-  for (const output of [`dist/${archive}`, `dist/22/${archive}`]) {
-    assert.deepEqual(read(output), read(archive));
+  assert.match(canonical, /id="download-edition" href="https:\/\/cdn\.srlm\.net\/site\/22\/22\.pdf" data-offline-href="\/22\/publication\/22\.pdf"/);
+  assert.notDeepEqual(read(pdf), read("publication/archive/22.pdf"));
+  for (const output of [`dist/${pdf}`, `dist/22/${pdf}`]) {
+    assert.deepEqual(read(output), read(pdf));
   }
 });
 

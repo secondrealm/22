@@ -56,7 +56,7 @@ function render(address, siteMount, indexable = false) {
   const html = markup.replace("<!-- Deployment metadata -->", metadata.join("\n  "));
   if (!siteMount) return html;
   const page = indexable ? html.replace('content="noindex, nofollow"', 'content="index, follow"') : html;
-  return page.replace(/(href|src)="((?:manifest\.webmanifest|reader\/|publication\/)[^"]*)"/g, `$1="${siteMount}/$2"`);
+  return page.replace(/\b(data-offline-href|href|src)="((?:manifest\.webmanifest|reader\/|publication\/)[^"]*)"/g, `$1="${siteMount}/$2"`);
 }
 
 function writeEdition(directory, html, { siteMount = false } = {}) {

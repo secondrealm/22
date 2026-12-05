@@ -79,10 +79,11 @@
   const pdf = document.querySelector("#download-edition");
   pdf.addEventListener("click", async (event) => {
     if (!navigator.serviceWorker?.controller || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    // Browser-managed downloads may bypass the worker. Fetch the cached PDF first.
+    // Browser-managed downloads may bypass the worker. Fall back to the precached copy.
     event.preventDefault();
     try {
-      const response = await fetch(pdf.href);
+      const online = navigator.onLine ? await fetch(pdf.href).catch(() => null) : null;
+      const response = online?.ok ? online : await fetch(pdf.dataset.offlineHref);
       if (!response.ok) throw Error("PDF unavailable");
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");

@@ -9,7 +9,7 @@ A manifesto of sorts. A collection of principles, observations, and ideas. Not r
 ## Publication
 
 - [Read online](https://secondrealm.art/22)
-- [Download PDF](https://github.com/secondrealm/22/releases/download/v1.0.0/22.pdf)
+- [Download PDF](https://cdn.srlm.net/site/22/22.pdf)
 
 The publication can be installed on compatible devices and read offline.
 

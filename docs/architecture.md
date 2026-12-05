@@ -3,7 +3,7 @@
 ## Source and output
 
 - `index.html` holds the 26 selectable pages, including 22 entries.
-- `publication/` holds creative styles, archival PDF, social card, and icons.
+- `publication/` holds creative styles, the current and original PDFs, the social card, and icons.
 - `assets/fonts/` holds the original typefaces and OFL notice.
 - `reader/` holds the reader, menu, installation flow, and offline code.
 - `scripts/build.mjs` builds the standalone preview at `dist/`, the website assets at `dist/22/`, and the website shell, manifest, and worker at `dist/_canonical/22/`.
@@ -40,6 +40,8 @@ Each edition has a cache revision derived from its HTML and assets. The service 
 
 The website serves the reader at `https://secondrealm.art/22` and permanently redirects the old entry and asset URLs. The website rewrites its manifest and worker to the build's canonical variants. The manifest ID, start URL, and worker scope resolve to the slashless `/22`; the worker passes unrelated URL paths through. The old worker script stays available so already-cached clients can unregister, remove only their obsolete publication caches, and navigate to the current URL. Existing installed copies may need to be re-added because the installation identifier changed.
 
-## Archival PDF
+## PDF downloads
 
-The included file and the v1.0.0 release asset retain the original title, cover, metadata, and credits. To issue a PDF with the current identity, produce a separate artifact from the updated artwork. Re-render the cover, mastheads, about and copyright pages and URL imprints. Update the PDF title, bookmarks and applicable link destinations, then verify all 26 pages and annotations. Keep the existing archival file and release asset intact.
+The reader and README link to the [current PDF on Cloudflare R2](https://cdn.srlm.net/site/22/22.pdf). The matching `publication/22.pdf` is served on the site and precached as the offline fallback. When updating the PDF, export the 26 pages from the current artwork, verify the typefaces, bookmarks, and links, then compare the hosted download and offline copy byte for byte.
+
+The original `publication/archive/22.pdf` retains its original title, cover, metadata, and credits.
