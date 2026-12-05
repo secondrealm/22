@@ -82,7 +82,8 @@ body { margin: 0; }
 }
 
 .controls button:last-child { justify-content: end; }
-#open-contents { justify-content: center; }
+#open-contents { justify-content: center; min-inline-size: 2.75rem; }
+#open-contents svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .controls button:hover:not([aria-disabled="true"]) { background: var(--control-hover); }
 .controls button[aria-disabled="true"] { color: var(--control-muted); cursor: default; }
 
