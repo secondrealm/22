@@ -1,0 +1,94 @@
+/* MIT · Reader layout and controls. See LICENSE.md. */
+
+:root {
+  --bar: calc(3.75rem + env(safe-area-inset-bottom));
+  --available: calc(100dvh - var(--bar));
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.page:focus { outline: none; }
+
+body { margin: 0; }
+
+* { box-sizing: border-box; }
+
+/* With scripting, each artwork occupies a horizontal snap point.
+   The artwork itself can grow vertically for long passages and zoomed text. */
+.reader-active { overflow: hidden; }
+
+.reader-active .book {
+  display: flex;
+  block-size: var(--available);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reader-active .book::-webkit-scrollbar { display: none; }
+
+.reader-active .leaf {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: var(--frame);
+  overflow-y: auto;
+  scrollbar-width: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--surround);
+}
+
+.reader-active .leaf::-webkit-scrollbar { display: none; }
+
+.navigation {
+  background: var(--surround);
+  color: var(--control-ink);
+  block-size: var(--bar);
+  padding-block-end: env(safe-area-inset-bottom);
+  border-block-start: 1px solid var(--control-border);
+}
+
+.controls {
+  inline-size: var(--sheet);
+  block-size: 100%;
+  margin-inline: auto;
+  padding-inline: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-block-size: 2.75rem;
+  min-inline-size: 5rem;
+  padding-inline: .6rem;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.controls button:last-child { justify-content: end; }
+.controls button:hover:not([aria-disabled="true"]) { background: var(--control-hover); }
+.controls button[aria-disabled="true"] { color: var(--control-muted); cursor: default; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

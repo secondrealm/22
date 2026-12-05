@@ -1,0 +1,25 @@
+# Local settings and credentials
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Working files and generated output
+*.log
+*.tmp
+*.zip
+.cache/
+tmp/
+dist/
+node_modules/
