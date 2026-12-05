@@ -1,12 +1,12 @@
 "use strict";
 
 // The build injects this edition's cache revision and exact static file list.
-const revision = "__SIGNALS_REVISION__";
-const files = /* SIGNALS_ASSET_LIST */ [];
-const siteMount = /* SIGNALS_CANONICAL_MOUNT */ false;
+const revision = "__PUBLICATION_REVISION__";
+const files = /* PUBLICATION_ASSET_LIST */ [];
+const siteMount = /* PUBLICATION_CANONICAL_MOUNT */ false;
 const scope = new URL(self.registration.scope);
 const directory = new URL("./", self.location.href);
-const prefix = `secondrealm-signals:${scope.pathname}:`;
+const prefix = `secondrealm-22:${scope.pathname}:`;
 const cacheName = prefix + revision;
 const indexPage = new URL("index.html", directory);
 const home = siteMount ? scope.href : indexPage.href;

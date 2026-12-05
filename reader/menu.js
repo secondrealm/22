@@ -12,7 +12,7 @@
   let returnTo;
 
   const titles = {
-    home: "22 Signals", contents: "Contents", install: "Install on device",
+    home: "22", contents: "Contents", install: "Install on device",
     share: "Share publication", about: "About this edition",
   };
   const panels = Array.from(dialog.querySelectorAll(".menu-panel"));
@@ -50,7 +50,7 @@
   });
 
   function shareURL() {
-    const configured = document.querySelector('meta[name="signals-share-url"]')?.content;
+    const configured = document.querySelector('meta[name="publication-share-url"]')?.content;
     if (configured) return configured;
     const url = new URL(location.href);
     url.hash = "";
@@ -69,7 +69,7 @@
 
   nativeShare.addEventListener("click", async () => {
     try {
-      await navigator.share({ title: "22 Signals: A manifesto (sorta)", url: shareField.value });
+      await navigator.share({ title: "22: A manifesto (sorta)", url: shareField.value });
       dialog.close();
     } catch (error) {
       if (error.name !== "AbortError") status.textContent = "Choose Copy link to share this publication.";

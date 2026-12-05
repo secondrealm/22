@@ -9,30 +9,43 @@
   const status = document.querySelector("#reading-status");
   const contents = document.querySelector("#contents-list");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const storageKey = "secondrealm.signals.last-page";
+  const storageKey = "secondrealm.22.last-page";
+  const legacyStorageKey = "secondrealm.signals.last-page";
 
   let index = 0;
   let destination;
   let settleTimer;
 
+  function currentId(id) {
+    if (id === "back-cover") return "copyright";
+    return id?.replace(/^signal-(\d{2})$/, "entry-$1");
+  }
+
   function hashIndex() {
-    return pages.findIndex(({ id }) => `#${id}` === location.hash);
+    const id = currentId(location.hash.slice(1));
+    return pages.findIndex((page) => page.id === id);
   }
 
   function savedIndex() {
     try {
-      return pages.findIndex(({ id }) => id === localStorage.getItem(storageKey));
+      const id = currentId(localStorage.getItem(storageKey) ?? localStorage.getItem(legacyStorageKey));
+      return pages.findIndex((page) => page.id === id);
     } catch {
       return -1;
     }
+  }
+
+  function normalizeHash(position) {
+    if (position < 0 || location.protocol === "file:") return;
+    const hash = `#${pages[position].id}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
   }
 
   const entries = pages.map((page) => {
     const entry = document.createElement("li");
     const link = document.createElement("a");
     link.href = `#${page.id}`;
-    const label = page.id === "cover" ? "Cover"
-      : page.id === "back-cover" ? "Back cover" : page.getAttribute("aria-label");
+    const label = page.id === "cover" ? "Cover" : page.getAttribute("aria-label");
     const raised = page.querySelector("h2 sup")?.textContent.trim();
     const start = raised ? label.indexOf(raised) : -1;
     if (start < 0) {
@@ -98,6 +111,7 @@
   document.querySelector(".reader-header").hidden = false;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const linkedPage = hashIndex();
+  normalizeHash(linkedPage);
   navigate(linkedPage >= 0 ? linkedPage : Math.max(0, savedIndex()), { instant: true, history: "none" });
 
   previous.addEventListener("click", () => step(-1));
@@ -110,6 +124,7 @@
 
   function restoreLink() {
     const target = hashIndex();
+    normalizeHash(target);
     navigate(Math.max(0, target), { instant: true, history: "none" });
   }
 

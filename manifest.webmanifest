@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "22 Signals: A manifesto (sorta)",
-  "short_name": "22 Signals",
-  "description": "22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.",
+  "name": "22: A manifesto (sorta)",
+  "short_name": "22",
+  "description": "22: A manifesto (sorta). An interactive digital publication by Second Realm.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

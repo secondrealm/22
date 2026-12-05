@@ -1,6 +1,6 @@
 # Publication copyright
 
-**22 Signals — A manifesto (sorta)**
+**22 — A manifesto (sorta)**
 
 **First Edition, 2026**
 

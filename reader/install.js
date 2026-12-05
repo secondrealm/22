@@ -17,11 +17,11 @@
   function showInstallOptions() {
     install.hidden = !promptEvent || installed || mode.matches || navigator.standalone;
     if (installed || mode.matches || navigator.standalone) {
-      instructions.textContent = "22 Signals is installed on this device.";
+      instructions.textContent = "22 is installed on this device.";
     } else if (!install.hidden) {
-      instructions.textContent = "Install 22 Signals for quick access and offline reading.";
+      instructions.textContent = "Install 22 for quick access and offline reading.";
     } else if (appleMobile) {
-      instructions.textContent = "Open 22 Signals in Safari. In the Share menu, choose Add to Home Screen.";
+      instructions.textContent = "Open 22 in Safari. In the Share menu, choose Add to Home Screen.";
     } else if (/Android/.test(ua)) {
       instructions.textContent = "Open your browser menu and choose Install app or Add to Home screen, if offered.";
     } else if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) {
@@ -62,7 +62,7 @@
   });
 
   async function configureOffline() {
-    const script = document.querySelector('meta[name="signals-service-worker"]')?.content;
+    const script = document.querySelector('meta[name="publication-service-worker"]')?.content;
     if (!script || !("serviceWorker" in navigator) || !window.isSecureContext) {
       status.textContent = "Offline reading is unavailable in this view.";
       return;
@@ -70,7 +70,7 @@
 
     status.textContent = "Preparing offline reading…";
     try {
-      const scope = document.querySelector('meta[name="signals-worker-scope"]')?.content;
+      const scope = document.querySelector('meta[name="publication-worker-scope"]')?.content;
       workerRegistration = await navigator.serviceWorker.register(script, scope ? { scope } : undefined);
       const refresh = (worker = workerRegistration.installing) => {
         if (workerRegistration.waiting && navigator.serviceWorker.controller) {

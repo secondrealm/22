@@ -1,14 +1,14 @@
-# 22 Signals
+# 22
 
 *A manifesto (sorta)*
 
 Second Realm, 2026 · First Edition
 
-22 Signals: A manifesto (sorta). An interactive digital publication by Second Realm.
+22: A manifesto (sorta). An interactive digital publication by Second Realm.
 
-The HTML edition is maintained as a living digital publication. The [downloadable PDF](publication/22%20Signals.pdf) preserves the original first edition.
+The HTML edition is maintained as a living digital publication. The [archival first-edition PDF](publication/22%20Signals.pdf) preserves the original title and artwork.
 
-Read the publication at [secondrealm.art/signals](https://secondrealm.art/signals). The [standalone Vercel deployment](https://signals-eight-liart.vercel.app/) also runs independently.
+Read the publication at [secondrealm.art/22](https://secondrealm.art/22). The dedicated [22 Vercel project](https://vercel.com/secondrealms-projects/22) deploys from this repository.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ node --test
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [the reader](http://127.0.0.1:8000/) or [the subpath preview](http://127.0.0.1:8000/signals/). Opening the source `index.html` directly is also supported for reading. Installation and service workers require the built version on HTTPS or localhost.
+Open [the local reader](http://127.0.0.1:8000/). Opening the source `index.html` directly is also supported for reading. Installation and service workers require the built version on HTTPS or localhost.
 
 ## Read and install
 
@@ -30,7 +30,7 @@ Choose **Install on device** for your browser’s installation options. After th
 
 ## Maintain and deploy
 
-Edit the publication’s semantic pages in `index.html`. Keep their IDs stable because they also serve as links and saved positions. Creative styling lives in `publication/book.css`. Preserve the original PDF as the fixed first edition.
+Edit the publication’s semantic pages in `index.html`. Keep entry IDs stable because they also serve as links and saved positions. Creative styling lives in `publication/book.css`. Preserve the original PDF as the fixed first edition.
 
 The Git-linked Vercel project uses the repository root with the Other framework preset. It builds with `node scripts/build.mjs` and serves `dist/`. The standalone deployment and the canonical website reader use the same source. See [architecture and deployment](docs/architecture.md) for routing, metadata, and offline updates.
 

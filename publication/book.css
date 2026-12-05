@@ -105,7 +105,7 @@
 
 .subtitle {
   position: absolute;
-  top: calc(943 * var(--unit) - var(--lift) * .55);
+  top: calc(811 * var(--unit) - var(--lift) * .55);
   inset-inline: var(--gutter);
   transform: translateY(-50%);
   margin: 0;
@@ -133,12 +133,6 @@
 .reading p { margin: 0; }
 .reading a, .imprint a { color: inherit; }
 
-.reading .inspiration {
-  margin-block-start: .35em;
-  color: var(--accent);
-  font-size: .9em;
-}
-
 .credits {
   list-style: "";
   padding: 0;
@@ -147,8 +141,7 @@
   overflow-wrap: anywhere;
 }
 
-.credits a,
-.inspiration a { display: inline-block; padding-block: .32em; }
+.credits a { display: inline-block; padding-block: .32em; }
 
 .imprint {
   margin-block-start: auto;

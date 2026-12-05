@@ -1,31 +1,25 @@
-# Signals architecture
+# 22 architecture
 
 ## Source and output
 
-- `index.html` holds all 26 selectable pages in order. Its reader menus and status markup are identified separately from the book.
-- `publication/` holds creative styles, the unchanged PDF, and the cover-derived social card and icons.
-- `assets/fonts/` holds the two original WOFF2 fonts and OFL notice.
-- `reader/` holds the reader, menu, installation flow, and service worker template.
-- `scripts/build.mjs` emits a static site at `dist/` and a subpath mount under `dist/signals/`, and the canonical website entry in `dist/_canonical/` from the same source. Build output is ignored by Git.
+- `index.html` holds the 26 selectable pages, including 22 entries.
+- `publication/` holds creative styles, archival PDF, social card, and icons.
+- `assets/fonts/` holds the original typefaces and OFL notice.
+- `reader/` holds the reader, menu, installation flow, and offline code.
+- `scripts/build.mjs` builds the standalone preview at `dist/`, the website assets at `dist/22/`, and the website shell, manifest, and worker at `dist/_canonical/22/`.
 
-There are no runtime packages, API endpoints, account features, or reader analytics. Direct fragment links use the authored article IDs. The reader stores the last page ID in local storage and can still read when storage is unavailable. Contents links set browser history entries. Sequential turns update the current entry.
+There are no runtime packages, API endpoints, accounts, or analytics. Entries have stable `#entry-NN` IDs. The reader accepts old `#signal-NN` links and the old `#back-cover` link, then normalizes them. A stored current-page ID takes priority over legacy storage, and an explicit link takes priority over either saved value.
 
-## Service worker and updates
+## Stage 1 — dedicated deployment
 
-Each build derives a revision from the HTML and offline assets. The worker registers alongside the deployed HTML. Its scope is `/` on the dedicated standalone origin, `/signals/` on its standalone subpath, and `/signals` on the website. The latter keeps the canonical URL slashless. Because browsers match scopes by URL prefix, the worker separately allowlists the exact publication entry and asset URLs. It passes other requests through, including adjacent path names such as `/signals-other`. The worker handles only its exact entry points and asset URLs. Cache names include the scope and revision.
+The existing Git repository and its dedicated Vercel project are named `22`. They retain the original history and releases. Vercel runs `node scripts/build.mjs` and serves `dist`. Use `PUBLICATION_PREVIEW_URL` to override the standalone preview share URL. The reserved website output is excluded from crawling and its HTML has a noindex response header unless requested through the website's configured rewrite.
 
-Installation precaches the complete edition, including the PDF. An incomplete cache keeps a new worker from activating. The active worker serves a consistent revision while a new worker prepares its cache. Open **Install on device** to apply an available update, or close all tabs controlled by the older worker so the browser can activate the newer one. The worker checks for updates during normal browser navigation and when the tab returns to view. Activation removes superseded caches for its own scope.
+Each edition has a cache revision derived from its HTML and assets. The service worker uses the `secondrealm-22` namespace. It precaches the publication and archival PDF, and handles only the exact publication routes and assets. An incomplete cache prevents activation of an update. Readers may apply a waiting update from **Install on device**. iOS Safari installs via **Share → Add to Home Screen**.
 
-iOS Safari uses **Share → Add to Home Screen**. Other browsers can use their native dialog or browser menu when supported. Cached files remain subject to browser storage and eviction policies.
+## Stage 2 — website routing
 
-## Vercel and sharing
+The website serves the reader at `https://secondrealm.art/22` and permanently redirects the old entry and asset URLs. The website rewrites its manifest and worker to the build's canonical variants. The manifest ID, start URL, and worker scope resolve to the slashless `/22`; the worker passes unrelated URL paths through. The old worker script stays available so already-cached clients can unregister, remove only their obsolete publication caches, and navigate to the current URL. Existing installed copies may need to be re-added because the installation identifier changed.
 
-The standalone project `signals` follows the native Git integration used for TYPE and Repetition. Use the repository root, no install command, `node scripts/build.mjs` as build command, and `dist` as the output directory.
+## Archival PDF
 
-The standalone origin serves index-disabled HTML at its root and subpath. `SIGNALS_PUBLICATION_URL` can override the standalone sharing URL for a review build. Local builds fall back to the browser location. The separate canonical entry uses `https://secondrealm.art/signals` for its canonical tag, social metadata, and sharing. The origin excludes the reserved canonical output directory from crawling. Its HTML payload also returns `X-Robots-Tag: noindex` when fetched directly without the website rewrite marker.
-
-## Website integration
-
-The main site rewrites `/signals` to the standalone project's `/_canonical/index.html?signals_mount=canonical`. It rewrites the manifest and worker to their canonical variants and forwards other publication assets under the matching `/signals/` upstream path. Both redirects remain on the main domain. The main website sets `Service-Worker-Allowed: /signals` on the worker response and keeps preview hosts non-indexable. The manifest ID, start URL, and scope resolve to `https://secondrealm.art/signals`.
-
-The website forwards the browser-visible path and lets the dedicated Git-linked project serve future publication updates independently. If the routing needs to be rolled back, restore the previous verified website deployment. The former Astro page remains in the website Git history.
+The included file and the v1.0.0 release asset retain the original title, cover, metadata, and credits. To issue a PDF with the current identity, produce a separate artifact from the updated artwork. Re-render the cover, mastheads, about and copyright pages and URL imprints. Update the PDF title, bookmarks and applicable link destinations, then verify all 26 pages and annotations. Keep the existing archival file and release asset intact.
