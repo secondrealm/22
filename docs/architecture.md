@@ -6,13 +6,13 @@
 - `publication/` holds creative styles, the unchanged PDF, and the cover-derived social card and icons.
 - `assets/fonts/` holds the two original WOFF2 fonts and OFL notice.
 - `reader/` holds the reader, menu, installation flow, and service worker template.
-- `scripts/build.mjs` emits a static site at `dist/` and a second mount under `dist/signals/` from the same source. Build output is ignored by Git.
+- `scripts/build.mjs` emits a static site at `dist/` and a subpath mount under `dist/signals/`, and the canonical website entry in `dist/_canonical/` from the same source. Build output is ignored by Git.
 
 There are no runtime packages, API endpoints, account features, or reader analytics. Direct fragment links use the authored article IDs. The reader stores the last page ID in local storage and can still read when storage is unavailable. Contents links set browser history entries. Sequential turns update the current entry.
 
 ## Service worker and updates
 
-Each build derives a revision from the HTML and offline assets. The worker registers alongside the deployed HTML. Its scope is `/` on the dedicated standalone origin and `/signals/` on the subpath. The worker handles only its exact entry points and asset URLs. Cache names include the scope and revision.
+Each build derives a revision from the HTML and offline assets. The worker registers alongside the deployed HTML. Its scope is `/` on the dedicated standalone origin, `/signals/` on its standalone subpath, and `/signals` on the website. The latter keeps the canonical URL slashless. Because browsers match scopes by URL prefix, the worker separately allowlists the exact publication entry and asset URLs. It passes other requests through, including adjacent path names such as `/signals-other`. The worker handles only its exact entry points and asset URLs. Cache names include the scope and revision.
 
 Installation precaches the complete edition, including the PDF. An incomplete cache keeps a new worker from activating. The active worker serves a consistent revision while a new worker prepares its cache. Open **Install on device** to apply an available update, or close all tabs controlled by the older worker so the browser can activate the newer one. The worker checks for updates during normal browser navigation and when the tab returns to view. Activation removes superseded caches for its own scope.
 
@@ -22,10 +22,10 @@ iOS Safari uses **Share → Add to Home Screen**. Other browsers can use their n
 
 The standalone project `signals` follows the native Git integration used for TYPE and Repetition. Use the repository root, no install command, `node scripts/build.mjs` as build command, and `dist` as the output directory.
 
-Review builds default to `noindex, nofollow`, use the Vercel deployment URL for share and social metadata, and include the visual preview card. The PDF has a separate `noindex` response header. Set `SIGNALS_PUBLICATION_URL` to an HTTPS review URL to share using a specific host. With local builds the sharing link falls back to the URL opened in the browser. The approved canonical production value is `https://secondrealm.art/signals`.
+The standalone origin serves index-disabled HTML at its root and subpath. `SIGNALS_PUBLICATION_URL` can override the standalone sharing URL for a review build. Local builds fall back to the browser location. The separate canonical entry uses `https://secondrealm.art/signals` for its canonical tag, social metadata, and sharing. The origin excludes the reserved canonical output directory from crawling. Its HTML payload also returns `X-Robots-Tag: noindex` when fetched directly without the website rewrite marker.
 
-## Stage 2 integration
+## Website integration
 
-On the main site, map `/signals` to `/signals/` and forward that prefix and all assets to the standalone app’s `/signals/` output using the original prefix. Preserve the manifest, worker JavaScript, and PDF content types. Keep worker registration under `/signals/` and verify its effective scope on the main origin. Ensure upstream caching revalidates the HTML and worker.
+The main site rewrites `/signals` to the standalone project's `/_canonical/index.html?signals_mount=canonical`. It rewrites the manifest and worker to their canonical variants and forwards other publication assets under the matching `/signals/` upstream path. Both redirects remain on the main domain. The main website sets `Service-Worker-Allowed: /signals` on the worker response and keeps preview hosts non-indexable. The manifest ID, start URL, and scope resolve to `https://secondrealm.art/signals`.
 
-After the canonical route is approved, set `SIGNALS_PUBLICATION_URL=https://secondrealm.art/signals` and `SIGNALS_INDEXABLE=1` for the production build. Only the subpath edition becomes indexable. Check the final canonical/share URL, social image, PDF links, upgrades, and offline navigation on the production origin.
+The website forwards the browser-visible path and lets the dedicated Git-linked project serve future publication updates independently. If the routing needs to be rolled back, restore the previous verified website deployment. The former Astro page remains in the website Git history.

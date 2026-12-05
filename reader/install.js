@@ -70,7 +70,8 @@
 
     status.textContent = "Preparing offline reading…";
     try {
-      workerRegistration = await navigator.serviceWorker.register(script);
+      const scope = document.querySelector('meta[name="signals-worker-scope"]')?.content;
+      workerRegistration = await navigator.serviceWorker.register(script, scope ? { scope } : undefined);
       const refresh = (worker = workerRegistration.installing) => {
         if (workerRegistration.waiting && navigator.serviceWorker.controller) {
           status.textContent = "An updated edition is ready.";

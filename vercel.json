@@ -18,6 +18,11 @@
     {
       "source": "/(.*\\.pdf)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/_canonical/index.html",
+      "missing": [{ "type": "query", "key": "signals_mount", "value": "canonical" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }

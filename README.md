@@ -8,7 +8,7 @@ Second Realm, 2026 · First Edition
 
 The HTML edition is maintained as a living digital publication. The [downloadable PDF](publication/22%20Signals.pdf) preserves the original first edition.
 
-The planned canonical URL is [secondrealm.art/signals](https://secondrealm.art/signals). Stage 1 runs as a standalone Vercel deployment. The existing website page remains in service until the Stage 2 integration.
+Read the publication at [secondrealm.art/signals](https://secondrealm.art/signals). The [standalone Vercel deployment](https://signals-eight-liart.vercel.app/) also runs independently.
 
 ## Run locally
 
@@ -16,6 +16,7 @@ Use Node.js 20+ and a static HTTP server. There are no packages to install.
 
 ```sh
 node scripts/build.mjs
+node --test
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
@@ -31,7 +32,7 @@ Choose **Install on device** for your browser’s installation options. After th
 
 Edit the publication’s semantic pages in `index.html`. Keep their IDs stable because they also serve as links and saved positions. Creative styling lives in `publication/book.css`. Preserve the original PDF as the fixed first edition.
 
-The Git-linked Vercel project uses the repository root with the Other framework preset. It builds with `node scripts/build.mjs` and serves `dist/`. The build supports root and `/signals/` paths from the same source. See [architecture and deployment](docs/architecture.md) for metadata, offline updates, and Stage 2 requirements.
+The Git-linked Vercel project uses the repository root with the Other framework preset. It builds with `node scripts/build.mjs` and serves `dist/`. The standalone deployment and the canonical website reader use the same source. See [architecture and deployment](docs/architecture.md) for routing, metadata, and offline updates.
 
 ## Licensing
 

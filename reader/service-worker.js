@@ -3,12 +3,15 @@
 // The build injects this edition's cache revision and exact static file list.
 const revision = "__SIGNALS_REVISION__";
 const files = /* SIGNALS_ASSET_LIST */ [];
+const siteMount = /* SIGNALS_CANONICAL_MOUNT */ false;
 const scope = new URL(self.registration.scope);
+const directory = new URL("./", self.location.href);
 const prefix = `secondrealm-signals:${scope.pathname}:`;
 const cacheName = prefix + revision;
-const assets = new Set(files.map((path) => new URL(path, scope).href));
-const home = new URL("index.html", scope).href;
-const entryPoints = new Set([scope.pathname, home.slice(scope.origin.length)]);
+const indexPage = new URL("index.html", directory);
+const home = siteMount ? scope.href : indexPage.href;
+const assets = new Set([home, ...files.map((path) => new URL(path, directory).href)]);
+const entryPoints = new Set([scope.pathname, directory.pathname, indexPage.pathname]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -36,6 +39,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== scope.origin) return;
   const entry = request.mode === "navigate" && entryPoints.has(url.pathname);
+  if (siteMount && entry && url.pathname !== scope.pathname) {
+    const canonical = new URL(home);
+    canonical.search = url.search;
+    event.respondWith(Response.redirect(canonical, 308));
+    return;
+  }
   const key = entry ? home : url.href;
   if (!assets.has(key)) return;
 
