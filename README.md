@@ -4,7 +4,7 @@
 
 Second Realm, 2026
 
-An interactive digital publication created using my own visual language, hand-drawn typefaces, and creative tools.
+A manifesto of sorts. A collection of principles, observations, and ideas. Not rules or universal truths. Just things I've come to believe help me move through the world.
 
 ## Publication
 
