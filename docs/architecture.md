@@ -10,9 +10,29 @@
 
 There are no runtime packages, API endpoints, accounts, or analytics. Entries have stable `#entry-NN` IDs. The reader accepts old `#signal-NN` links and the old `#back-cover` link, then normalizes them. A stored current-page ID takes priority over legacy storage, and an explicit link takes priority over either saved value.
 
+## Local development and maintenance
+
+Use Node.js 20+ and a static HTTP server. There are no packages to install.
+
+```sh
+node scripts/build.mjs
+node --test
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local reader](http://127.0.0.1:8000/). Opening the source `index.html` directly also supports reading. Installation and service workers require the built version on HTTPS or localhost.
+
+Edit the publication’s semantic pages in `index.html` and its creative styles in `publication/book.css`. Keep entry IDs stable to preserve links and saved reading positions.
+
+## Reading and installation
+
+Swipe horizontally, use Previous and Next, or press Left and Right. Home and End jump to the first and last pages. The menu gives direct access to all 26 pages, the PDF, installation, sharing, and edition information.
+
+Choose **Install on device** for platform-specific options. Once the initial cache completes, the publication and PDF can be read offline. The same panel reports when offline reading is ready and when an update is available.
+
 ## Stage 1 — dedicated deployment
 
-The existing Git repository and its dedicated Vercel project are named `22`. They retain the original history and releases. Vercel runs `node scripts/build.mjs` and serves `dist`. Use `PUBLICATION_PREVIEW_URL` to override the standalone preview share URL. The public Vercel entry redirects to the canonical website. The existing `signals-eight-liart.vercel.app` hostname is retained as the website rewrite origin. The reserved website output is excluded from crawling and its HTML has a noindex response header unless requested through the website's configured rewrite.
+The existing Git repository and its dedicated Vercel project are named `22`. They retain the original history and releases. The Git-linked [Vercel project](https://vercel.com/secondrealms-projects/22) uses the repository root and the Other framework preset. It runs `node scripts/build.mjs` and serves `dist/`. The standalone preview and canonical reader share the same source. Use `PUBLICATION_PREVIEW_URL` to override the standalone preview share URL. The public Vercel entry redirects to the canonical website. The existing `signals-eight-liart.vercel.app` hostname is retained as the website rewrite origin. The reserved website output is excluded from crawling and its HTML has a noindex response header unless requested through the website's configured rewrite.
 
 Each edition has a cache revision derived from its HTML and assets. The service worker uses the `secondrealm-22` namespace. It precaches the publication and archival PDF, and handles only the exact publication routes and assets. An incomplete cache prevents activation of an update. Readers may apply a waiting update from **Install on device**. iOS Safari installs via **Share → Add to Home Screen**.
 

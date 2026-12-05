@@ -2,38 +2,34 @@
 
 *a manifesto (sorta)*
 
-Second Realm, 2026 · First Edition
+Second Realm, 2026
 
-22: a manifesto (sorta). An interactive digital publication by Second Realm.
+An interactive digital publication created using my own visual language, hand-drawn typefaces, and creative tools.
 
-The HTML edition is maintained as a living digital publication. The [archival first-edition PDF](publication/22.pdf) preserves the original title and artwork.
+## Publication
 
-Read the publication at [secondrealm.art/22](https://secondrealm.art/22). The dedicated [22 Vercel project](https://vercel.com/secondrealms-projects/22) deploys from this repository.
+- [Read online](https://secondrealm.art/22)
+- [Download PDF](https://github.com/secondrealm/22/releases/download/v1.0.0/22.pdf)
 
-## Run locally
+The publication can be installed on compatible devices and read offline.
 
-Use Node.js 20+ and a static HTTP server. There are no packages to install.
+## Creative tools
 
-```sh
-node scripts/build.mjs
-node --test
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
+22 was created using:
 
-Open [the local reader](http://127.0.0.1:8000/). Opening the source `index.html` directly is also supported for reading. Installation and service workers require the built version on HTTPS or localhost.
+- [Primitives](https://github.com/secondrealm/primitives) — A visual language of shapes and colors.
+- [Fonts](https://github.com/secondrealm/fonts) — BlockText and AlphaRealm Handrawn.
+- [TYPE](https://github.com/secondrealm/type) — A creative typography tool.
 
-## Read and install
+## Documentation
 
-Swipe horizontally, use Previous and Next, or press Left and Right. Home and End jump to the covers. The menu gives direct access to all 26 pages, the PDF, installation, sharing, and edition information. The reader stores the most recent page locally and gives explicit page links priority.
-
-Choose **Install on device** for your browser’s installation options. After the initial cache completes, the entire publication and PDF are available offline. The installation panel reports when offline reading is ready and when an updated edition is available.
-
-## Maintain and deploy
-
-Edit the publication’s semantic pages in `index.html`. Keep entry IDs stable because they also serve as links and saved positions. Creative styling lives in `publication/book.css`. Preserve the original PDF as the fixed first edition.
-
-The Git-linked Vercel project uses the repository root with the Other framework preset. It builds with `node scripts/build.mjs` and serves `dist/`. The standalone deployment and the canonical website reader use the same source. See [architecture and deployment](docs/architecture.md) for routing, metadata, and offline updates.
+- [Architecture and deployment](docs/architecture.md)
+- [Releases](https://github.com/secondrealm/22/releases)
 
 ## Licensing
 
-The designated reader code uses the [MIT License](LICENSE-MIT.txt). The [publication and its artwork](COPYRIGHT.md) are © 2026 Second Realm, all rights reserved, with personal, noncommercial use permitted under the stated terms. BlockText and AlphaRealm Handrawn retain the original [SIL OFL 1.1](assets/fonts/OFL.txt). [Licensing scope by file](LICENSE.md)
+- Reader code: MIT License
+- Typography: SIL Open Font License 1.1
+- Publication and artwork: © 2026 Second Realm
+
+See [licensing details](LICENSE.md) for applicable terms.
